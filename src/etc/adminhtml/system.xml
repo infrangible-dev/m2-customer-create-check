@@ -2,7 +2,7 @@
 
 <!--
  * @author      Andreas Knollmann
- * @copyright   2014-2024 Softwareentwicklung Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
  * @license     http://www.opensource.org/licenses/mit-license.php MIT
 -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
@@ -11,7 +11,7 @@
             <class>separator-top</class>
             <label>Customer Create Check</label>
             <tab>infrangible</tab>
-            <resource>Infrangible_RetailStore::config_infrangible_customercreatecheck</resource>
+            <resource>Infrangible_CustomerCreateCheck::config_infrangible_customercreatecheck</resource>
             <group id="prefix" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>Prefix</label>
                 <field id="allow_check" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
@@ -20,6 +20,8 @@
                 </field>
                 <field id="allow_pattern" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Allow Pattern</label>
+                    <comment>Regular expression without delimiters that the value has to match.</comment>
+                    <backend_model>Infrangible\CustomerCreateCheck\Model\Config\Backend\Pattern</backend_model>
                     <depends>
                         <field id="allow_check">1</field>
                     </depends>
@@ -30,19 +32,23 @@
                 </field>
                 <field id="deny_pattern" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Deny Pattern</label>
+                    <comment>Regular expression without delimiters that the value must not match.</comment>
+                    <backend_model>Infrangible\CustomerCreateCheck\Model\Config\Backend\Pattern</backend_model>
                     <depends>
                         <field id="deny_check">1</field>
                     </depends>
                 </field>
             </group>
             <group id="firstname" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
-                <label>Firstname</label>
+                <label>First Name</label>
                 <field id="allow_check" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Allow Check</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
                 <field id="allow_pattern" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Allow Pattern</label>
+                    <comment>Regular expression without delimiters that the value has to match.</comment>
+                    <backend_model>Infrangible\CustomerCreateCheck\Model\Config\Backend\Pattern</backend_model>
                     <depends>
                         <field id="allow_check">1</field>
                     </depends>
@@ -53,6 +59,8 @@
                 </field>
                 <field id="deny_pattern" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Deny Pattern</label>
+                    <comment>Regular expression without delimiters that the value must not match.</comment>
+                    <backend_model>Infrangible\CustomerCreateCheck\Model\Config\Backend\Pattern</backend_model>
                     <depends>
                         <field id="deny_check">1</field>
                     </depends>
@@ -66,6 +74,8 @@
                 </field>
                 <field id="allow_pattern" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Allow Pattern</label>
+                    <comment>Regular expression without delimiters that the value has to match.</comment>
+                    <backend_model>Infrangible\CustomerCreateCheck\Model\Config\Backend\Pattern</backend_model>
                     <depends>
                         <field id="allow_check">1</field>
                     </depends>
@@ -76,19 +86,23 @@
                 </field>
                 <field id="deny_pattern" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Deny Pattern</label>
+                    <comment>Regular expression without delimiters that the value must not match.</comment>
+                    <backend_model>Infrangible\CustomerCreateCheck\Model\Config\Backend\Pattern</backend_model>
                     <depends>
                         <field id="deny_check">1</field>
                     </depends>
                 </field>
             </group>
             <group id="lastname" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
-                <label>Lastname</label>
+                <label>Last Name</label>
                 <field id="allow_check" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Allow Check</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
                 <field id="allow_pattern" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Allow Pattern</label>
+                    <comment>Regular expression without delimiters that the value has to match.</comment>
+                    <backend_model>Infrangible\CustomerCreateCheck\Model\Config\Backend\Pattern</backend_model>
                     <depends>
                         <field id="allow_check">1</field>
                     </depends>
@@ -99,6 +113,8 @@
                 </field>
                 <field id="deny_pattern" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Deny Pattern</label>
+                    <comment>Regular expression without delimiters that the value must not match.</comment>
+                    <backend_model>Infrangible\CustomerCreateCheck\Model\Config\Backend\Pattern</backend_model>
                     <depends>
                         <field id="deny_check">1</field>
                     </depends>
@@ -112,6 +128,8 @@
                 </field>
                 <field id="allow_pattern" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Allow Pattern</label>
+                    <comment>Regular expression without delimiters that the value has to match.</comment>
+                    <backend_model>Infrangible\CustomerCreateCheck\Model\Config\Backend\Pattern</backend_model>
                     <depends>
                         <field id="allow_check">1</field>
                     </depends>
@@ -122,6 +140,8 @@
                 </field>
                 <field id="deny_pattern" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Deny Pattern</label>
+                    <comment>Regular expression without delimiters that the value must not match.</comment>
+                    <backend_model>Infrangible\CustomerCreateCheck\Model\Config\Backend\Pattern</backend_model>
                     <depends>
                         <field id="deny_check">1</field>
                     </depends>
@@ -135,6 +155,8 @@
                 </field>
                 <field id="allow_pattern" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Allow Pattern</label>
+                    <comment>Regular expression without delimiters that the value has to match.</comment>
+                    <backend_model>Infrangible\CustomerCreateCheck\Model\Config\Backend\Pattern</backend_model>
                     <depends>
                         <field id="allow_check">1</field>
                     </depends>
@@ -145,6 +167,8 @@
                 </field>
                 <field id="deny_pattern" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Deny Pattern</label>
+                    <comment>Regular expression without delimiters that the value must not match.</comment>
+                    <backend_model>Infrangible\CustomerCreateCheck\Model\Config\Backend\Pattern</backend_model>
                     <depends>
                         <field id="deny_check">1</field>
                     </depends>
@@ -158,6 +182,8 @@
                 </field>
                 <field id="allow_pattern" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Allow Pattern</label>
+                    <comment>Regular expression without delimiters that the value has to match.</comment>
+                    <backend_model>Infrangible\CustomerCreateCheck\Model\Config\Backend\Pattern</backend_model>
                     <depends>
                         <field id="allow_check">1</field>
                     </depends>
@@ -168,6 +194,8 @@
                 </field>
                 <field id="deny_pattern" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Deny Pattern</label>
+                    <comment>Regular expression without delimiters that the value must not match.</comment>
+                    <backend_model>Infrangible\CustomerCreateCheck\Model\Config\Backend\Pattern</backend_model>
                     <depends>
                         <field id="deny_check">1</field>
                     </depends>
@@ -181,6 +209,8 @@
                 </field>
                 <field id="allow_pattern" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Allow Pattern</label>
+                    <comment>Regular expression without delimiters that the value has to match.</comment>
+                    <backend_model>Infrangible\CustomerCreateCheck\Model\Config\Backend\Pattern</backend_model>
                     <depends>
                         <field id="allow_check">1</field>
                     </depends>
@@ -191,6 +221,8 @@
                 </field>
                 <field id="deny_pattern" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Deny Pattern</label>
+                    <comment>Regular expression without delimiters that the value must not match.</comment>
+                    <backend_model>Infrangible\CustomerCreateCheck\Model\Config\Backend\Pattern</backend_model>
                     <depends>
                         <field id="deny_check">1</field>
                     </depends>
@@ -204,6 +236,8 @@
                 </field>
                 <field id="allow_pattern" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Allow Pattern</label>
+                    <comment>Regular expression without delimiters that the value has to match.</comment>
+                    <backend_model>Infrangible\CustomerCreateCheck\Model\Config\Backend\Pattern</backend_model>
                     <depends>
                         <field id="allow_check">1</field>
                     </depends>
@@ -214,6 +248,8 @@
                 </field>
                 <field id="deny_pattern" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Deny Pattern</label>
+                    <comment>Regular expression without delimiters that the value must not match.</comment>
+                    <backend_model>Infrangible\CustomerCreateCheck\Model\Config\Backend\Pattern</backend_model>
                     <depends>
                         <field id="deny_check">1</field>
                     </depends>
@@ -227,6 +263,8 @@
                 </field>
                 <field id="allow_pattern" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Allow Pattern</label>
+                    <comment>Regular expression without delimiters that the value has to match.</comment>
+                    <backend_model>Infrangible\CustomerCreateCheck\Model\Config\Backend\Pattern</backend_model>
                     <depends>
                         <field id="allow_check">1</field>
                     </depends>
@@ -237,6 +275,8 @@
                 </field>
                 <field id="deny_pattern" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Deny Pattern</label>
+                    <comment>Regular expression without delimiters that the value must not match.</comment>
+                    <backend_model>Infrangible\CustomerCreateCheck\Model\Config\Backend\Pattern</backend_model>
                     <depends>
                         <field id="deny_check">1</field>
                     </depends>
@@ -250,6 +290,8 @@
                 </field>
                 <field id="allow_pattern" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Allow Pattern</label>
+                    <comment>Regular expression without delimiters that the value has to match.</comment>
+                    <backend_model>Infrangible\CustomerCreateCheck\Model\Config\Backend\Pattern</backend_model>
                     <depends>
                         <field id="allow_check">1</field>
                     </depends>
@@ -260,6 +302,8 @@
                 </field>
                 <field id="deny_pattern" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Deny Pattern</label>
+                    <comment>Regular expression without delimiters that the value must not match.</comment>
+                    <backend_model>Infrangible\CustomerCreateCheck\Model\Config\Backend\Pattern</backend_model>
                     <depends>
                         <field id="deny_check">1</field>
                     </depends>
